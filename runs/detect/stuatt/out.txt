@@ -1,0 +1,188 @@
+Windows PowerShell
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Try the new cross-platform PowerShell https://aka.ms/pscore6
+
+(.venv) PS C:\Users\Fantasy solution\PycharmProjects\NewYolov8> yolo train model=yolo11n.pt data=datasets//data.yaml epochs=20 imgsz=416  batch=2 workers=4 cache=True  amp=True
+New https://pypi.org/project/ultralytics/8.3.85 available 😃 Update with 'pip install -U ultralytics'
+Ultralytics 8.3.32 🚀 Python-3.10.0 torch-2.5.1+cu118 CUDA:0 (NVIDIA GeForce GTX 1650, 4096MiB)
+engine\trainer: task=detect, mode=train, model=yolo11n.pt, data=datasets//data.yaml, epochs=20, time=None, patience=100, batch=2, imgsz=416, save=True, save_period=-1, cache=True, device=None, workers=4, project
+=None, name=train5, exist_ok=False, pretrained=True, optimizer=auto, verbose=True, seed=0, deterministic=True, single_cls=False, rect=False, cos_lr=False, close_mosaic=10, resume=False, amp=True, fraction=1.0, p
+rofile=False, freeze=None, multi_scale=False, overlap_mask=True, mask_ratio=4, dropout=0.0, val=True, split=val, save_json=False, save_hybrid=False, conf=None, iou=0.7, max_det=300, half=False, dnn=False, plots=
+True, source=None, vid_stride=1, stream_buffer=False, visualize=False, augment=False, agnostic_nms=False, classes=None, retina_masks=False, embed=None, show=False, save_frames=False, save_txt=False, save_conf=Fa
+lse, save_crop=False, show_labels=True, show_conf=True, show_boxes=True, line_width=None, format=torchscript, keras=False, optimize=False, int8=False, dynamic=False, simplify=True, opset=None, workspace=4, nms=F
+alse, lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=7.5, cls=0.5, dfl=1.5, pose=12.0, kobj=1.0, label_smoothing=0.0, nbs=64, hsv_h=0.015
+, hsv_s=0.7, hsv_v=0.4, degrees=0.0, translate=0.1, scale=0.5, shear=0.0, perspective=0.0, flipud=0.0, fliplr=0.5, bgr=0.0, mosaic=1.0, mixup=0.0, copy_paste=0.0, copy_paste_mode=flip, auto_augment=randaugment,
+erasing=0.4, crop_fraction=1.0, cfg=None, tracker=botsort.yaml, save_dir=runs\detect\train5
+Overriding model.yaml nc=80 with nc=7
+
+                   from  n    params  module                                       arguments
+  0                  -1  1       464  ultralytics.nn.modules.conv.Conv             [3, 16, 3, 2]
+  1                  -1  1      4672  ultralytics.nn.modules.conv.Conv             [16, 32, 3, 2]
+  2                  -1  1      6640  ultralytics.nn.modules.block.C3k2            [32, 64, 1, False, 0.25]
+  3                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+  4                  -1  1     26080  ultralytics.nn.modules.block.C3k2            [64, 128, 1, False, 0.25]
+  5                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+  6                  -1  1     87040  ultralytics.nn.modules.block.C3k2            [128, 128, 1, True]
+  7                  -1  1    295424  ultralytics.nn.modules.conv.Conv             [128, 256, 3, 2]
+  8                  -1  1    346112  ultralytics.nn.modules.block.C3k2            [256, 256, 1, True]
+  9                  -1  1    164608  ultralytics.nn.modules.block.SPPF            [256, 256, 5]
+ 10                  -1  1    249728  ultralytics.nn.modules.block.C2PSA           [256, 256, 1]
+ 11                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 12             [-1, 6]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 13                  -1  1    111296  ultralytics.nn.modules.block.C3k2            [384, 128, 1, False]
+ 14                  -1  1         0  torch.nn.modules.upsampling.Upsample         [None, 2, 'nearest']
+ 15             [-1, 4]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 16                  -1  1     32096  ultralytics.nn.modules.block.C3k2            [256, 64, 1, False]
+ 17                  -1  1     36992  ultralytics.nn.modules.conv.Conv             [64, 64, 3, 2]
+ 18            [-1, 13]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 19                  -1  1     86720  ultralytics.nn.modules.block.C3k2            [192, 128, 1, False]
+ 20                  -1  1    147712  ultralytics.nn.modules.conv.Conv             [128, 128, 3, 2]
+ 21            [-1, 10]  1         0  ultralytics.nn.modules.conv.Concat           [1]
+ 22                  -1  1    378880  ultralytics.nn.modules.block.C3k2            [384, 256, 1, True]
+ 23        [16, 19, 22]  1    432037  ultralytics.nn.modules.head.Detect           [7, [64, 128, 256]]
+YOLO11n summary: 319 layers, 2,591,205 parameters, 2,591,189 gradients, 6.4 GFLOPs
+
+Transferred 448/499 items from pretrained weights
+Freezing layer 'model.23.dfl.conv.weight'
+AMP: running Automatic Mixed Precision (AMP) checks...
+AMP: checks passed ✅
+train: Scanning C:\Users\Fantasy solution\PycharmProjects\NewYolov8\datasets\train\labels... 7710 images, 340 backgrounds, 0 corrupt: 100%|██████████| 7710/7710 [00:02<00:00, 2889.70it/s]
+train: New cache created: C:\Users\Fantasy solution\PycharmProjects\NewYolov8\datasets\train\labels.cache
+WARNING ⚠️ Box and segment counts should be equal, but got len(segments) = 237, len(boxes) = 8191. To resolve this only boxes will be used and all segments will be removed. To avoid this please supply either a d
+etect or segment dataset, not a detect-segment mixed dataset.
+train: 5.6GB RAM required to cache images with 50% safety margin but only 0.9/7.8GB available, not caching images ⚠️
+val: Scanning C:\Users\Fantasy solution\PycharmProjects\NewYolov8\datasets\valid\labels... 698 images, 15 backgrounds, 0 corrupt: 100%|██████████| 698/698 [00:00<00:00, 2555.96it/s]
+val: New cache created: C:\Users\Fantasy solution\PycharmProjects\NewYolov8\datasets\valid\labels.cache
+WARNING ⚠️ Box and segment counts should be equal, but got len(segments) = 20, len(boxes) = 755. To resolve this only boxes will be used and all segments will be removed. To avoid this please supply either a det
+ect or segment dataset, not a detect-segment mixed dataset.
+val: 0.5GB RAM required to cache images with 50% safety margin but only 0.4/7.8GB available, not caching images ⚠️
+Plotting labels to runs\detect\train5\labels.jpg...
+optimizer: 'optimizer=auto' found, ignoring 'lr0=0.01' and 'momentum=0.937' and determining best 'optimizer', 'lr0' and 'momentum' automatically...
+optimizer: AdamW(lr=0.000909, momentum=0.9) with parameter groups 81 weight(decay=0.0), 88 weight(decay=0.0005), 87 bias(decay=0.0)
+Image sizes 416 train, 416 val
+Using 4 dataloader workers
+Logging results to runs\detect\train5
+Starting training for 20 epochs...
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       1/20     0.275G      2.179       3.86      1.739          5        416: 100%|██████████| 3855/3855 [07:15<00:00,  8.86it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 12.76it/s]
+                   all        698        755      0.237      0.334      0.191      0.079
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       2/20     0.275G      2.091      2.988      1.667          2        416: 100%|██████████| 3855/3855 [06:56<00:00,  9.26it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 12.94it/s]
+                   all        698        755      0.413      0.442      0.311      0.141
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       3/20     0.268G      2.073       2.55       1.67          1        416: 100%|██████████| 3855/3855 [06:57<00:00,  9.23it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.25it/s]
+                   all        698        755      0.334      0.521      0.384      0.175
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       4/20     0.268G      2.012      2.313      1.626          2        416: 100%|██████████| 3855/3855 [06:54<00:00,  9.30it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.07it/s]
+                   all        698        755      0.339      0.514      0.377      0.163
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       5/20     0.268G      1.958      2.175       1.59          0        416: 100%|██████████| 3855/3855 [06:58<00:00,  9.22it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.41it/s]
+                   all        698        755      0.452      0.589      0.487      0.224
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       6/20     0.268G      1.941      2.092      1.577          4        416: 100%|██████████| 3855/3855 [06:48<00:00,  9.45it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.64it/s]
+                   all        698        755      0.485      0.395      0.413      0.184
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       7/20     0.268G      1.888      1.998      1.541          3        416: 100%|██████████| 3855/3855 [06:59<00:00,  9.19it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.86it/s]
+                   all        698        755      0.524      0.577      0.527      0.248
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       8/20     0.268G       1.87       1.92      1.527          3        416: 100%|██████████| 3855/3855 [07:45<00:00,  8.29it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 12.90it/s]
+                   all        698        755      0.493      0.592      0.484      0.234
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+       9/20     0.268G      1.841      1.849      1.518          0        416: 100%|██████████| 3855/3855 [06:49<00:00,  9.41it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.01it/s]
+                   all        698        755      0.539      0.623      0.558      0.283
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      10/20     0.268G      1.813      1.809      1.495          7        416: 100%|██████████| 3855/3855 [06:52<00:00,  9.36it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.28it/s]
+                   all        698        755      0.559      0.647       0.59      0.302
+Closing dataloader mosaic
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      11/20     0.268G      1.777      1.591      1.522          2        416: 100%|██████████| 3855/3855 [06:50<00:00,  9.40it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.10it/s]
+                   all        698        755      0.617      0.635      0.608       0.33
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      12/20     0.268G      1.753      1.508      1.515          2        416: 100%|██████████| 3855/3855 [07:06<00:00,  9.04it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.54it/s]
+                   all        698        755       0.59      0.656      0.622      0.324
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      13/20     0.268G      1.711      1.429       1.48          1        416: 100%|██████████| 3855/3855 [06:50<00:00,  9.38it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.37it/s]
+                   all        698        755      0.602      0.696      0.644      0.368
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      14/20     0.268G      1.699      1.403      1.462          1        416: 100%|██████████| 3855/3855 [06:56<00:00,  9.27it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.13it/s]
+                   all        698        755      0.596      0.691      0.633      0.346
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      15/20     0.268G      1.674      1.362       1.45          2        416: 100%|██████████| 3855/3855 [06:58<00:00,  9.21it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.59it/s]
+                   all        698        755      0.625      0.708      0.653      0.359
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      16/20     0.268G      1.641      1.313      1.428          2        416: 100%|██████████| 3855/3855 [07:01<00:00,  9.14it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.66it/s]
+                   all        698        755      0.667      0.692      0.674       0.38
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      17/20     0.268G      1.612      1.271      1.408          2        416: 100%|██████████| 3855/3855 [06:58<00:00,  9.21it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.29it/s]
+                   all        698        755      0.679      0.686      0.691      0.393
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      18/20     0.268G      1.585      1.246      1.392          3        416: 100%|██████████| 3855/3855 [06:55<00:00,  9.27it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:12<00:00, 13.69it/s]
+                   all        698        755      0.674      0.697      0.694      0.409
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      19/20     0.268G       1.57      1.213      1.383          2        416: 100%|██████████| 3855/3855 [06:56<00:00,  9.27it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.06it/s]
+                   all        698        755      0.694        0.7      0.714      0.422
+
+      Epoch    GPU_mem   box_loss   cls_loss   dfl_loss  Instances       Size
+      20/20     0.268G      1.549      1.178      1.366          1        416: 100%|██████████| 3855/3855 [06:55<00:00,  9.28it/s]
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:13<00:00, 13.14it/s]
+                   all        698        755      0.653      0.737      0.706      0.424
+
+20 epochs completed in 2.415 hours.
+Optimizer stripped from runs\detect\train5\weights\last.pt, 5.4MB
+Optimizer stripped from runs\detect\train5\weights\best.pt, 5.4MB
+
+Validating runs\detect\train5\weights\best.pt...
+Ultralytics 8.3.32 🚀 Python-3.10.0 torch-2.5.1+cu118 CUDA:0 (NVIDIA GeForce GTX 1650, 4096MiB)
+YOLO11n summary (fused): 238 layers, 2,583,517 parameters, 0 gradients, 6.3 GFLOPs
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100%|██████████| 175/175 [00:11<00:00, 15.63it/s]
+                   all        698        755      0.643      0.754      0.707      0.424
+                 awake        257        258      0.777      0.961      0.899      0.517
+            distracted         69         69       0.64      0.783      0.722      0.515
+                drowsy         93         93      0.759      0.785      0.854      0.473
+             head drop         38         38       0.72      0.684      0.742      0.535
+                 phone        109        110       0.65      0.909      0.737       0.43
+               smoking        147        149      0.438      0.444       0.36      0.148
+                  yawn         37         38      0.518      0.711      0.633       0.35
+Speed: 0.3ms preprocess, 10.0ms inference, 0.0ms loss, 1.4ms postprocess per image
+Results saved to runs\detect\train5
+💡 Learn more at https://docs.ultralytics.com/modes/train
+(.venv) PS C:\Users\Fantasy solution\PycharmProjects\NewYolov8>
